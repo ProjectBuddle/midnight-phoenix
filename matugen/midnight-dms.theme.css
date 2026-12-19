@@ -89,14 +89,14 @@
   --background-floating: var(--mn-bg-elevated);
   --bg-surface-overlay: var(--mn-bg-elevated);
   --bg-surface-raised: var(--mn-bg-elevated);
-  --background-code: var(--mn-bg-frame);
+  --background-code: color-mix(in hsl, var(--mn-bg-frame), transparent 18%);
   --card-background-default: var(--mn-bg-elevated);
   --card-primary-bg: var(--mn-bg-elevated);
   --card-secondary-bg: var(--mn-bg-btn-active);
   --background-accent: var(--mn-bg-btn-active);
 
   /* Inputs & chat composer */
-  --input-background-default: var(--mn-bg-frame);
+  --input-background-default: color-mix(in hsl, var(--mn-bg-frame), transparent 45%);
   --input-border-default: var(--mn-border-light);
   --input-border-hover: var(--mn-border);
   --input-border-active: var(--param-accent);
@@ -256,15 +256,14 @@
 
 /* --- Outer frame & compact top margin matching --top-bar-height: var(--gap) --- */
 
-#root,
 #workspace,
 #app-title,
 #title-bar,
-#app-body,
-#app-body > div {
+#app-body {
   background: var(--mn-bg-frame);
 }
 
+#app-body > div,
 #app-body > div > div {
   background-tint: #00000000;
 }
@@ -299,12 +298,10 @@
   width: 72px;
   padding-right: 0;
   padding-bottom: 12px;
-  background: var(--mn-bg-frame);
   background-tint: #00000000;
 }
 
 #rail-nav > div:not(#rail) {
-  background: #00000000;
   background-tint: #00000000;
 }
 
@@ -350,12 +347,10 @@
   margin-left: 11px;
   margin-right: var(--param-gap)px;
   padding-bottom: 19px;
-  background: var(--mn-bg-frame);
   background-tint: #00000000;
 }
 
 #sidebar-nav > div {
-  background: var(--mn-bg-frame);
   background-tint: #00000000;
 }
 
@@ -392,24 +387,19 @@
   bottom: 0;
   width: auto;
   padding: 0;
-  background: var(--mn-bg-frame);
   background-tint: #00000000;
 }
 
 #user-panels {
   width: auto;
-  background: var(--mn-bg-panel);
-  background-tint: #00000000;
 }
 
 #user-panels > div {
-  background: var(--mn-bg-panel);
   background-tint: #00000000;
 }
 
 /* Friends view: 3 separate floating Midnight cards with zero pointy corner bleed behind header */
 #friends-main {
-  background: var(--mn-bg-frame);
   background-tint: #00000000;
   border-width: 0;
   border-radius: 0;
@@ -418,14 +408,12 @@
 
 #friends-main > div,
 #friends-main > #el {
-  background: var(--mn-bg-frame);
   background-tint: #00000000;
   border-width: 0;
   border-radius: var(--param-round)px;
 }
 
 #friends-main > #el > ::box {
-  background: var(--mn-bg-frame);
   background-tint: #00000000;
   border-width: 0;
   border-radius: var(--param-round)px;
