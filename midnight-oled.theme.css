@@ -346,6 +346,17 @@
   display: none;
 }
 
+/* Discord's rail scrollbar (3rd child of #rail-nav paints the thumb, the 2nd is its 8px hit strip) is absolutely
+   positioned against #rail-nav's padding box, so the thumb ran over #rail's top-right corner and 32px past its
+   rounded bottom. Inset both by the corner radius plus #rail's 1px top margin and #rail-nav's 32px bottom padding */
+#rail-nav > div:nth-child(2),
+#rail-nav > div:nth-child(3) {
+  top: var(--param-round)px;
+  bottom: var(--param-round)px;
+  margin-top: 1px;
+  margin-bottom: 32px;
+}
+
 #rail {
   width: 72px;
   margin-top: 1px;
@@ -489,6 +500,12 @@
   margin-bottom: 0;
 }
 
+/* #friends-list runs to the card's bottom edge, so its scrollbar thumb (and the last row) ran into the rounded
+   bottom-right corner; end it 8px short */
+#friends-list {
+  margin-bottom: 8px;
+}
+
 #friends-active-now {
   background: var(--mn-bg-panel);
   border: 1px solid var(--mn-border);
@@ -521,6 +538,18 @@
   inset: var(--param-gap)px 0 0 var(--param-gap)px;
   width: auto;
   height: auto;
+}
+
+/* The member list's scroller (its only child) fills #member-list and paints its thumb 2px inside its own edges,
+   which put the thumb into the rounded top-right and bottom-right corners; keep the scroller 8px clear of both */
+#member-list {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* The chat scrollbar starts at #chat-pane's top edge, tucking the thumb into the rounded top-right corner */
+#chat-scrollbar {
+  margin-top: 8px;
 }
 
 /* Shared Midnight OLED floating card chrome */
@@ -590,4 +619,10 @@
   border: 1px solid var(--mn-border);
   border-radius: 10px;
   overflow: hidden;
+}
+
+/* User Settings modal: give it the same 1px card border as the other panels. Without one its edge disappears
+   against the dimmed app (completely on Midnight OLED, where the modal and the scrimmed app are both #000) */
+#layer-trap-user-settings > div > div > div > div {
+  border: 1px solid var(--mn-border);
 }
