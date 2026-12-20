@@ -47,7 +47,6 @@
   --mn-red-btn: #da373c;
   --mn-red-hover: #a12829;
   --mn-yellow: #f0b232;
-  --mn-purple: #593695;
 
   /* Sunbird base aliases */
   --bg-tertiary: var(--mn-bg-panel);
@@ -56,7 +55,6 @@
   --bg-elevated: var(--mn-bg-surface);
   --accent-color: var(--param-accent);
   --text-normal: var(--mn-text-2);
-  --text-muted: var(--mn-text-4);
   --ui-border-color: var(--mn-border);
 
   /* Surfaces: pure OLED black panels (#000000) inside Onyx frame (#070709) with #121214 elevated cards/inputs */
@@ -334,7 +332,7 @@
 #rail-nav {
   width: 72px;
   padding-right: 0;
-  padding-bottom: 12px;
+  padding-bottom: 32px;
   background-tint: #00000000;
 }
 
@@ -342,7 +340,12 @@
   background-tint: #00000000;
 }
 
-#rail-nav > #rail,
+/* Discord's bottom scroll-fade (4th child of #rail-nav) is pinned to #rail-nav's bottom edge, so with the
+   padding above it hangs below #rail as a gradient block; #rail already clips icons at its rounded edge */
+#rail-nav > div:nth-child(4) {
+  display: none;
+}
+
 #rail {
   width: 72px;
   margin-top: 1px;
@@ -362,7 +365,6 @@
 #home {
   height: 48px;
   padding-bottom: 8px;
-  margin-bottom: 0;
   border-color: var(--mn-border);
   border-bottom-width: 1px;
 }
@@ -383,7 +385,7 @@
   width: auto;
   margin-left: 11px;
   margin-right: var(--param-gap)px;
-  padding-bottom: 19px;
+  padding-bottom: 20px;
   background-tint: #00000000;
 }
 
@@ -563,22 +565,19 @@
   background: var(--mn-bg-surface);
   border: 1px solid var(--mn-border);
   border-radius: 10px;
+}
+
+/* Input row: Discord gives it a 56px min-height and 56px-tall items. Trim 5px of the items' built-in padding
+   top and bottom (clipped by the row) so the empty box is 48px, while the box still grows for pasted
+   attachments and wrapped lines instead of clipping them */
+#composer-scroller > div:not([id]) {
   min-height: 0;
-  height: 48px;
-  padding-top: 0;
-  padding-bottom: 0;
-  align-items: center;
+  overflow: hidden;
 }
 
-#composer-scroller > div {
-  position: relative;
-  top: -4px;
-  width: 99%;
-}
-
-#composer-field {
-  padding-top: 0;
-  padding-bottom: 0;
+#composer-scroller > div:not([id]) > div {
+  margin-top: -5px;
+  margin-bottom: -5px;
 }
 
 #composer-scroller:hover {
