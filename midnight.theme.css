@@ -119,8 +119,9 @@
   --header-primary: var(--mn-text-2);
   --header-secondary: var(--mn-text-4);
   --text-subtle: var(--mn-text-4);
-  --text-muted: var(--mn-text-5);
-  --chat-text-muted: var(--mn-text-5);
+  /* Discord uses these for descriptions and timestamps, not just decoration; --mn-text-5 is only 2:1 on the panels */
+  --text-muted: hsl(220, 15%, 42%);
+  --chat-text-muted: hsl(220, 15%, 42%);
   --channels-default: var(--mn-text-4);
   --channel-icon: var(--mn-text-4);
   --icon-default: var(--mn-text-4);
@@ -238,6 +239,220 @@
   --text-feedback-warning: var(--mn-yellow);
   --text-feedback-info: var(--param-accent);
 
+  /* Hover, pressed and selected states of the controls above, which Discord colors separately */
+  --control-primary-text-hover: var(--mn-text-0);
+  --control-primary-text-active: var(--mn-text-0);
+  --control-primary-icon-hover: var(--mn-text-0);
+  --control-primary-icon-active: var(--mn-text-0);
+  --control-primary-border-hover: var(--mn-btn-border);
+  --control-primary-border-active: var(--mn-btn-border);
+  --control-critical-primary-background-active: var(--mn-red-hover);
+  --control-critical-primary-icon-default: var(--mn-text-0);
+  --control-critical-primary-text-hover: var(--mn-text-0);
+  --control-critical-primary-text-active: var(--mn-text-0);
+  --control-critical-primary-icon-hover: var(--mn-text-0);
+  --control-critical-primary-icon-active: var(--mn-text-0);
+  --control-critical-secondary-background-active: var(--mn-bg-btn-active);
+  --control-critical-secondary-border-default: var(--mn-border);
+  --control-critical-secondary-border-hover: var(--mn-border);
+  --control-critical-secondary-border-active: var(--mn-border);
+  --control-critical-secondary-text-hover: var(--mn-red);
+  --control-critical-secondary-text-active: var(--mn-red);
+  --control-critical-secondary-icon-hover: var(--mn-red);
+  --control-critical-secondary-icon-active: var(--mn-red);
+  --control-secondary-border-active: var(--mn-border);
+  --control-secondary-text-active: var(--mn-text-1);
+  --control-secondary-icon-active: var(--mn-text-1);
+  --control-connected-background-default: var(--mn-green);
+  --control-connected-background-hover: color-mix(in hsl, var(--mn-green), black 12%);
+  --control-connected-background-active: color-mix(in hsl, var(--mn-green), black 20%);
+  --control-connected-text-default: var(--mn-text-0);
+  --control-connected-text-hover: var(--mn-text-0);
+  --control-connected-text-active: var(--mn-text-0);
+  --control-connected-icon-default: var(--mn-text-0);
+  --control-connected-icon-hover: var(--mn-text-0);
+  --control-connected-icon-active: var(--mn-text-0);
+  --control-icon-only-background-hover: var(--mn-hover);
+  --control-icon-only-background-active: var(--mn-active);
+  --control-icon-only-border-hover: transparent;
+  --control-icon-only-border-active: transparent;
+  --control-icon-only-icon-default: var(--mn-text-4);
+  --control-icon-only-icon-hover: var(--mn-text-2);
+  --control-icon-only-icon-active: var(--mn-text-1);
+  --button-outline-brand-background-hover: var(--param-accent);
+  --button-outline-brand-border-active: var(--param-accent);
+  --button-danger-background-disabled: var(--mn-red-btn);
+  --switch-background-hover: var(--mn-bg-btn-active);
+  --switch-background-active: var(--mn-bg-btn-active);
+  --switch-background-selected-hover: color-mix(in hsl, var(--param-accent), transparent 12%);
+  --switch-border-default: var(--mn-border);
+  --switch-border-hover: var(--mn-border-hover);
+  --switch-border-selected-default: var(--mn-btn-border);
+  --switch-border-selected-hover: var(--mn-btn-border);
+  --switch-thumb-icon-active: var(--param-accent);
+  --checkbox-background-active: var(--param-accent);
+  --checkbox-background-selected-hover: color-mix(in hsl, var(--param-accent), transparent 12%);
+  --checkbox-border-default: var(--mn-text-5);
+  --checkbox-border-hover: var(--mn-text-4);
+  --checkbox-border-active: var(--mn-btn-border);
+  --checkbox-border-selected-default: var(--mn-btn-border);
+  --checkbox-border-selected-hover: var(--mn-btn-border);
+
+  /* Radios, toggle buttons, tabs and date ranges */
+  --radio-background-selected-default: var(--param-accent);
+  --radio-background-selected-hover: color-mix(in hsl, var(--param-accent), transparent 12%);
+  --radio-background-active: var(--param-accent);
+  --radio-foreground-active: var(--param-accent);
+  --radio-thumb-background-active: var(--mn-text-0);
+  --radio-border-default: var(--mn-text-5);
+  --radio-border-hover: var(--mn-text-4);
+  --radio-border-active: var(--mn-btn-border);
+  --radio-border-selected-default: var(--mn-btn-border);
+  --radio-border-selected-hover: var(--mn-btn-border);
+  --interactive-accent-background-default: var(--mn-hover);
+  --interactive-accent-background-hover: var(--param-accent);
+  --interactive-accent-background-selected: var(--param-accent);
+  --interactive-accent-background-active: color-mix(in hsl, var(--param-accent), transparent 12%);
+  --interactive-background-default: var(--mn-hover);
+  --togglebutton-background-selected: color-mix(in hsl, var(--param-accent), transparent 84%);
+  --togglebutton-background-selected-hover: color-mix(in hsl, var(--param-accent), transparent 76%);
+  --togglebutton-background-selected-active: color-mix(in hsl, var(--param-accent), transparent 70%);
+  --togglebutton-border-selected: var(--param-accent);
+  --togglebutton-border-active: var(--param-accent);
+  --togglebutton-icon-default: var(--mn-text-3);
+  --togglebutton-icon-hover: var(--mn-text-3);
+  --togglebutton-icon-active: var(--mn-text-3);
+  --togglebutton-icon-selected: var(--mn-text-1);
+  --togglebutton-icon-selected-hover: var(--mn-text-1);
+  --togglebutton-critical-background-selected: color-mix(in hsl, var(--mn-red), transparent 84%);
+  --togglebutton-critical-background-selected-hover: color-mix(in hsl, var(--mn-red), transparent 76%);
+  --togglebutton-critical-icon-active: var(--mn-red);
+  --togglebutton-critical-icon-selected: var(--mn-red);
+  --togglebutton-critical-icon-selected-hover: var(--mn-red);
+  --togglebutton-critical-border-active: color-mix(in hsl, var(--mn-red), transparent 60%);
+  --tabs-indicator-default: var(--param-accent);
+  --tabs-indicator-overlay: var(--mn-text-2);
+  --tab-label-text-default: var(--mn-text-4);
+  --tab-label-text-focused: var(--mn-text-2);
+  --tab-bar-background: var(--mn-bg-panel);
+  --datepicker-range-background-default: color-mix(in hsl, var(--param-accent), transparent 70%);
+  --datepicker-range-background-hover: color-mix(in hsl, var(--param-accent), transparent 60%);
+  --activity-timebar-progress-background: var(--param-accent);
+  --redesign-input-control-selected: var(--param-accent);
+
+  /* Embeds, cards, polls, spoilers and other chat surfaces */
+  --chat-background: var(--mn-bg-panel);
+  --channel-background-default: var(--mn-bg-panel);
+  --standalone-channel-content-background: var(--mn-bg-panel);
+  --standalone-channel-header-border: var(--mn-border);
+  --chat-border: var(--mn-border);
+  --chat-banner-bg: var(--mn-bg-frame);
+  --embed-background: var(--mn-bg-frame);
+  --embed-background-alternate: var(--mn-bg-frame);
+  --custom-status-bubble-bg: var(--mn-bg-frame);
+  --blur-fallback: var(--mn-bg-frame);
+  --blur-fallback-pressed: var(--mn-bg-btn);
+  --theme-locked-blur-fallback: var(--mn-bg-frame);
+  --card-border-default: var(--mn-border);
+  --card-muted-bg: var(--mn-hover);
+  --card-muted-pressed-bg: var(--mn-active);
+  --card-primary-pressed-bg: var(--mn-bg-btn);
+  --card-secondary-background-default: var(--mn-hover);
+  --card-secondary-background-active: var(--mn-active);
+  --card-secondary-pressed-bg: var(--mn-bg-btn-active);
+  --tablerow-background-default: var(--mn-hover);
+  --tablerow-background-pressed: var(--mn-active);
+  --polls-normal-image-background: var(--mn-bg-btn);
+  --polls-voted-fill: color-mix(in hsl, var(--param-accent), transparent 80%);
+  --polls-victor-fill: color-mix(in hsl, var(--mn-green), transparent 80%);
+  --spoiler-hidden-background: var(--mn-bg-btn-active);
+  --spoiler-hidden-background-hover: var(--mn-border-hover);
+  --spoiler-revealed-background: var(--mn-active);
+  --keyword-highlight-background: var(--mn-active);
+  --thread-channel-spine: var(--mn-text-5);
+  --channel-text-area-placeholder: var(--mn-text-5);
+  --chat-input-action-icon-active-tint: var(--mn-text-2);
+  --chat-input-icon-default-tint: var(--mn-text-4);
+  --chat-input-send-button-active-background: var(--param-accent);
+  --chat-input-send-button-icon-active-tint: var(--mn-text-0);
+  --reaction-border-active: var(--mn-border-hover);
+  --reaction-text-active: var(--mn-text-2);
+  --text-code: var(--mn-text-2);
+  --guild-folder-background: var(--mn-hover);
+
+  /* Notices, toasts, form errors and badges */
+  --icon-feedback-info: var(--param-accent);
+  --icon-feedback-positive: var(--mn-green);
+  --icon-feedback-warning: var(--mn-yellow);
+  --icon-feedback-critical: var(--mn-red);
+  --border-feedback-info: var(--param-accent);
+  --border-feedback-positive: var(--mn-green);
+  --border-feedback-warning: var(--mn-yellow);
+  --border-feedback-critical: var(--mn-red);
+  --icon-feedback-notification: var(--param-accent);
+  --icon-link: var(--param-accent);
+  --inlinenotice-border-info: color-mix(in hsl, var(--param-accent), transparent 60%);
+  --inlinenotice-border-positive: color-mix(in hsl, var(--mn-green), transparent 60%);
+  --inlinenotice-border-warning: color-mix(in hsl, var(--mn-yellow), transparent 60%);
+  --inlinenotice-border-critical: color-mix(in hsl, var(--mn-red), transparent 60%);
+  --background-feedback-mod-info: color-mix(in hsl, var(--param-accent), transparent 90%);
+  --background-feedback-mod-positive: color-mix(in hsl, var(--mn-green), transparent 90%);
+  --background-feedback-mod-warning: color-mix(in hsl, var(--mn-yellow), transparent 90%);
+  --background-feedback-mod-critical: color-mix(in hsl, var(--mn-red), transparent 90%);
+  --notice-background-info: var(--mn-bg-frame);
+  --notice-background-positive: var(--mn-bg-frame);
+  --notice-background-warning: var(--mn-bg-frame);
+  --notice-background-critical: var(--mn-bg-frame);
+  --notice-text-info: var(--param-accent);
+  --notice-text-positive: var(--mn-green);
+  --notice-text-warning: var(--mn-yellow);
+  --notice-text-critical: var(--mn-red);
+  --toast-critical-background: color-mix(in hsl, var(--mn-red), transparent 86%);
+  --toast-critical-border: var(--mn-red);
+  --toast-success-background: color-mix(in hsl, var(--mn-green), transparent 86%);
+  --toast-success-border: var(--mn-green);
+  --input-background-error-default: color-mix(in hsl, var(--mn-red), transparent 92%);
+  --input-border-error-default: var(--mn-red);
+  --input-text-error-default: var(--mn-text-2);
+  --input-border-readonly: var(--mn-border-light);
+  --badge-primary-background: var(--param-accent);
+  --badge-primary-border: var(--param-accent);
+  --badge-primary-text: var(--mn-text-0);
+  --badge-notification-text: var(--mn-text-0);
+  --badge-critical-background: var(--mn-red-btn);
+  --badge-critical-text: var(--mn-text-0);
+  --badge-success-background: var(--mn-green);
+  --badge-success-text: var(--mn-text-0);
+  --badge-warning-background: var(--mn-yellow);
+  --badge-warning-text: black;
+  --badge-secondary-background: var(--mn-bg-btn-active);
+  --badge-secondary-border: var(--mn-border);
+  --badge-secondary-text: var(--mn-text-2);
+
+  /* Voice, video and profiles */
+  --text-voice-connected: var(--mn-green);
+  --text-voice-speaking: var(--mn-green);
+  --text-voice-disconnected: var(--mn-red);
+  --icon-voice-connected: var(--mn-green);
+  --icon-voice-speaking: var(--mn-green);
+  --icon-voice-disconnected: var(--mn-red);
+  --background-voice-muted: color-mix(in hsl, var(--mn-red), transparent 86%);
+  --border-voice-muted: color-mix(in hsl, var(--mn-red), transparent 86%);
+  --voice-video-video-tile-background: var(--mn-bg-btn);
+  --voice-video-video-tile-blur-fallback: var(--mn-bg-btn);
+  --voice-channel-user-limit-background: var(--mn-bg-btn);
+  --voice-channel-user-limit-accent-background: var(--mn-bg-btn-active);
+  --voice-channel-user-limit-text: var(--mn-text-4);
+  --voice-channel-user-limit-icon: var(--mn-text-4);
+  --stage-card-pill-bg: var(--mn-active);
+  --guild-profile-banner-background-default: var(--mn-bg-btn);
+  --user-profile-about-me-heading-text: var(--mn-text-2);
+  --user-profile-container-background: var(--mn-hover);
+  --user-profile-background-hover: var(--mn-active);
+  --user-profile-gradient-background: var(--mn-bg-panel);
+  --user-profile-note-background-focus: var(--mn-bg-frame);
+  --user-profile-activity-toolbar-background: var(--mn-bg-frame);
+
   /* User profile */
   --user-profile-border: var(--mn-border);
   --user-profile-overlay-background: var(--mn-bg-panel);
@@ -257,6 +472,13 @@
 
 #app-body > div,
 #app-body > div > div {
+  background-tint: #00000000;
+}
+
+/* While a notice bar (build expiry, connection notices, ...) is showing, Discord nests the content one level deeper
+   in a box with an opaque panel fill, which filled every gutter. Clear it; the notice shares the selector and
+   becomes a plain strip on the frame, like the title bar */
+#app-body > div:not([id]) > div:not([id]) > div:nth-child(1):not([id]) {
   background-tint: #00000000;
 }
 
@@ -370,11 +592,22 @@
 }
 
 /* Subtle separator 8px below the Home icon (matching Vencord's y=93 divider & y=102 first guild icon) */
+/* The button keeps its plain 40px box, with the separator hung below it: padding and a border on #home itself would
+   pull the selection pill 4px below the icon, because Discord centers the pill on the whole box */
 #home {
-  height: 48px;
-  padding-bottom: 8px;
-  border-color: var(--mn-border);
-  border-bottom-width: 1px;
+  height: 40px;
+  margin-bottom: 9px;
+  overflow: visible;
+}
+
+#home::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 1px;
+  background: var(--mn-border);
 }
 
 #rail:hover {
@@ -425,6 +658,17 @@
 #sidebar-nav > div > div:not(#guild-header-row):not(#dm-header) {
   border-top-width: 0;
   border-radius: 0 0 var(--param-round)px var(--param-round)px;
+}
+
+/* Discover's sidebar: join its header to the list like the other sidebars, and run the card to full height */
+#sidebar-nav > div > #discover-header {
+  left: 0;
+  border-top-width: 1px;
+  border-radius: var(--param-round)px var(--param-round)px 0 0;
+}
+
+#discover-nav {
+  height: 100%;
 }
 
 /* User panel aligned flush with #rail left edge (x=12) and #sidebar-nav right edge, leaving exact 12px gap to chat */
@@ -547,6 +791,56 @@
 /* The chat scrollbar starts at #chat-pane's top edge, tucking the thumb into the rounded top-right corner */
 #chat-scrollbar {
   margin-top: 8px;
+}
+
+/* Full-page views without cards of their own: Library, Nitro Home and Shop have IDs. Quests and Message Requests
+   have none; their root is an unnamed box that a component renders inside another such box, so both hold no child
+   position, odd or even. The parent has to be matched too: a thread's side panel is the same kind of box in a
+   parent that does have a position */
+#game-library,
+#nitro-subscriber-home-frame,
+#shop-root,
+#app-body > div > div:not([id]):not(:nth-child(odd)):not(:nth-child(even)) > div:not([id]):not(:nth-child(odd)):not(:nth-child(even)) {
+  background: var(--mn-bg-panel);
+  border: 1px solid var(--mn-border);
+  border-radius: var(--param-round)px;
+  overflow: hidden;
+}
+
+/* DM profile sidebar: Discord insets its card 8px inside a filled column; line it up with the other cards */
+#dm-profile-aside {
+  background-tint: #00000000;
+  border-width: 0;
+  padding: var(--param-gap)px 0 0 var(--param-gap)px;
+}
+
+#dm-profile-aside > div {
+  margin: 0;
+  border-radius: var(--param-round)px;
+}
+
+/* Thread and forum post side panel: clear both of its fills (its own and that of the unnamed box behind it) so the
+   gutter shows between the header and chat cards */
+#thread-pane,
+#app-body > div:not([id]):not(:nth-child(odd)):not(:nth-child(even)) > div:not([id]) > div:not([id]):not(:nth-child(odd)):not(:nth-child(even)) > div:not([id]):nth-child(1) > div:not([id]):nth-child(2) {
+  background-tint: #00000000;
+}
+
+/* Search results: Discord paints them straight onto the frame; give them the same card and gutter as the member
+   list, and lift each result off it */
+#search-results-panel {
+  position: absolute;
+  inset: var(--param-gap)px 0 0 var(--param-gap)px;
+  width: auto;
+  height: auto;
+  background: var(--mn-bg-panel);
+  border: 1px solid var(--mn-border);
+  border-radius: var(--param-round)px;
+  overflow: hidden;
+}
+
+#sr-item-reveal > div > div[id] {
+  background: var(--mn-bg-frame);
 }
 
 /* Shared Midnight floating card chrome */
