@@ -2,11 +2,10 @@
 
 These rules apply to every AI agent that works on this repository.
 
-## Orchestration
+## Review
 
-- **Gemini Neon (High)** is the orchestrator. It plans the work, splits it into tasks and reviews the results.
-- **Claude Opus 5.5 (High)** sub-agents do all implementation, debugging and verification work.
-- Each change is reviewed by an independent Claude Opus 5.5 (High) QA sub-agent before it is committed or pushed.
+- Each change is reviewed by an independent agent or person, not its author, before it is committed or pushed.
+- If an untracked `CLAUDE.local.md` exists, read it too. It holds personal agent setup and is never committed.
 
 ## Theme files
 
